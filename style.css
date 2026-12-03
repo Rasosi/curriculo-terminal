@@ -1,0 +1,179 @@
+/* 1. Reset e Variáveis de Cor */
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --cor-fundo: #050a05;
+    --cor-tela: #0a140a;
+    --cor-verde: #33ff33;
+    --cor-verde-escuro: #1a661a;
+}
+
+/*2. Corpo da Página */
+body{
+    background-color: var(--cor-fundo);
+    color: var(--cor-verde);
+    font-family: "Courier New", Consolas, monospace;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 20px;
+}
+/* 3. O Monitor de Tubo (CRT) */
+.tela-crt{
+    position: relative;
+    width: 100%;
+    max-width: 820px;
+    min-height: 85vh;
+    background-color: var(--cor-tela);
+    border: 2px solid var(--cor-verde-escuro);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow:
+        0 0 25px rgba(51, 255, 51, 0.15),
+        inset 0 0 60px rgba(0, 0, 0, 0.85);
+    text-shadow: 0 0 6px rgba(51, 255, 51, 0.7);
+    overflow: hidden;
+}
+/* Linhas de varredura (Scanlines) */
+.tela-crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0) 0px,
+        rgba(0, 0, 0, 0) 2px,
+        rgba(0, 0, 0, 0.25) 3px,
+        rgba(0, 0, 0, 0.25) 4px
+    );
+    pointer-events: none;
+}
+/* 4. Barra superior e Botão */
+.barra-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 14px;
+    margin-bottom: 20px;
+    border-bottom: 1px dashed var(--cor-verde-escuro);
+    font-size: 0.9rem;
+}
+
+#btn-pular {
+    background: transparent;
+    color: var(--cor-verde);
+    border: 1px solid var(--cor-verde);
+    font-family: inherit;
+    font-size: 0.85rem;
+    padding: 4px 10px;
+    cursor: pointer;
+    text-shadow: inherit;
+}
+
+#btn-pular:hover {
+    background-color: var(--cor-verde);
+    color: var(--cor-fundo);
+    text-shadow: none;
+}
+/* 5. Área do Terminal e Links */
+.terminal {
+    font-size: 1rem;
+    line-height: 1.6;
+    word-break: break-word;
+}
+
+#saida {
+    white-space: pre-wrap;
+}
+
+.terminal a{
+    color: var(--cor-verde);
+}
+
+.terminal a:hover{
+    background-color: var(--cor-verde);
+    color: var(--cor-fundo);
+    text-shadow: none;
+}
+/* 6. Cursor piscante */
+.cursor {
+    display: inline-block;
+    width: 10px;
+    height: 1.1em;
+    background-color: var(--cor-verde);
+    vertical-align: text-bottom;
+    margin-left: 2px;
+    box-shadow: 0 0 8px rgba(51, 255, 51, 0.8);
+    animation: piscar 0.8s steps(1) infinite;
+}
+
+@keyframes piscar {
+    0%, 50% {
+        opacity: 1;
+    }
+    51%, 100% {
+        opacity: 0;
+    }
+}
+
+/* 7. Adaptação para Celular (Instagram / WhatsApp) */
+@media (max-width: 600px) {
+    body {
+        padding: 10px;
+    }
+    .tela-crt {
+        padding: 16px;
+        min-height: 92vh;
+    }
+
+    .barra-topo {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .terminal {
+        font-size: 0.9rem;
+        }
+    }
+    /* 8. Ícones clicáveis (GitHub e LinkedIn) */
+    .barra-icones {
+        display: inline-flex;
+        gap: 14px;
+        margin-top: 10px;
+        margin-left: 16px;
+    }
+
+    .terminal .link-icone{
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        border: 1px solid var(--cor-verde-escuro);
+        border-radius: 4px;
+        color: var(--cor-verde);
+        text-decoration: none;
+    }
+
+    .terminal .link-icone svg{
+       width: 22px;
+       height: 22px;
+       fill: currentColor;
+       filter: drop-shadow(0 0 4px rgba(51, 255, 51, 0.7));
+    }
+
+    .terminal .link-icone:hover {
+        background-color: var(--cor-verde);
+        color: var(--cor-fundo);
+        border-color: var(--cor-verde);
+    }
+
+    .terminal .link-icone:hover svg {
+        filter: none;
+    }
+    
